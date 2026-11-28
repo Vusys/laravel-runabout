@@ -19,6 +19,11 @@ jobs:
       matrix:
         php: ['8.3', '8.4', '8.5', '8.6']
         laravel: ['11.0', '12.0', '13.0']
+        # Laravel 11 and 12 are EOL and not PHP 8.6-clean (ArraySessionHandler lacks
+        # create_sid(), the Container calls spl_object_hash()), so 8.6 is Laravel 13 only.
+        exclude:
+          - { laravel: '11.0', php: '8.6' }
+          - { laravel: '12.0', php: '8.6' }
         include:
           # Map Laravel version → Testbench version
           - { laravel: '11.0', testbench: '9.0' }
