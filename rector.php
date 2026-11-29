@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\Set\ValueObject\SetList;
 use RectorLaravel\Set\LaravelSetList;
 
@@ -18,8 +19,14 @@ return RectorConfig::configure()
         SetList::CODE_QUALITY,
         SetList::DEAD_CODE,
         SetList::TYPE_DECLARATION,
-        SetList::EARLY_RETURN,
         SetList::PRIVATIZATION,
         LaravelSetList::LARAVEL_CODE_QUALITY,
         LaravelSetList::LARAVEL_COLLECTION,
+    ])
+    // The anonymous test case is built as `new class('test_run')`, so PHPUnit needs
+    // the empty test_run() that Rector 2.9 would remove.
+    ->withSkip([
+        RemoveEmptyClassMethodRector::class => [
+            __DIR__.'/tests/Feature/InvariantAssertionCountTest.php',
+        ],
     ]);

@@ -23,7 +23,7 @@ One journey definition becomes twenty-six executions: the declared order, then t
 ## Requirements
 
 - PHP 8.3+
-- Laravel 11, 12, or 13
+- Laravel 11, 12, or 13 (on PHP 8.6, Laravel 13 only)
 
 ## Installation
 
